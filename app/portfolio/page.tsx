@@ -34,7 +34,7 @@ export default async function PortfolioPage() {
       <section className="page-hero">
         <div className="page-hero-content">
           <h1>Portfolyo</h1>
-          <p>Her mekân, bir hikâye taşır</p>
+          <p>Her mekan, bir hikaye taşır</p>
         </div>
       </section>
       <section className="section">

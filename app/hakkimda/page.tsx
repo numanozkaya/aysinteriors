@@ -91,7 +91,7 @@ export default async function HakkimdaPage() {
                   ))
                 : (
                   <p style={{ color: 'var(--taupe)', lineHeight: 1.85 }}>
-                    İç mimarlık tutkusuyla kurulan Ays Interiors, mekânları yaşayan birer sanat
+                    İç mimarlık tutkusuyla kurulan Ays Interiors, mekanları yaşayan birer sanat
                     eserine dönüştürmek için çalışıyor.
                   </p>
                 )

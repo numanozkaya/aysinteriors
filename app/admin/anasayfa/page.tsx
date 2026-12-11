@@ -7,15 +7,15 @@ type S = Record<string, string>
 
 const DEFAULTS: S = {
   hero_eyebrow: 'ays interiors',
-  hero_title: 'Mekânlar,\nHikâye Anlatır',
+  hero_title: 'Mekanlar,\nHikaye Anlatır',
   hero_subtitle: 'Uçtan uca iç mimarlık & danışmanlık — Türkiye & Dünya',
-  hero_image_url: 'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=1920&q=80',
+  hero_image_url: '/images/hero-kemer.webp',
   hero_btn1_text: 'Portfolyoyu Keşfet',
   hero_btn2_text: 'Danışmanlık Al',
 
-  about_title: 'Zarafeti Mekânınıza\nTaşıyoruz',
+  about_title: 'Zarafeti Mekanınıza\nTaşıyoruz',
   about_text1: 'Ays Interiors, yaşam alanlarınızı ihtiyaçlarınıza, zevkinize ve ruhunuza uygun biçimde dönüştürmek için kuruldu. Konsept tasarımdan anahtar teslim uygulamaya, her adımda profesyonel, kişiselleştirilmiş ve estetik çözümler sunuyoruz.',
-  about_text2: 'Türkiye geneli ve uluslararası projelerde 8 yılı aşkın deneyimimizle, konut, ofis ve ticari mekânları yaşayan birer sanat eserine dönüştürüyoruz.',
+  about_text2: 'Türkiye geneli ve uluslararası projelerde 8 yılı aşkın deneyimimizle, konut, ofis ve ticari mekanları yaşayan birer sanat eserine dönüştürüyoruz.',
   about_img_main: 'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=900&q=80',
   about_img_accent: 'https://images.unsplash.com/photo-1600210492493-0946911123ea?w=600&q=80',
 
@@ -29,7 +29,7 @@ const DEFAULTS: S = {
   svc_3_desc: 'Müteahhit ve tedarikçi koordinasyonu, şantiye denetimi — anahtar teslim çözümler.',
   svc_3_img: 'https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=700&q=80',
   svc_4_title: 'Mobilya & Aksesuar Seçimi',
-  svc_4_desc: 'Mekânınıza özel mobilya, kumaş, aydınlatma ve aksesuar seçimi ile stili tamamlıyoruz.',
+  svc_4_desc: 'Mekanınıza özel mobilya, kumaş, aydınlatma ve aksesuar seçimi ile stili tamamlıyoruz.',
   svc_4_img: 'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=700&q=80',
   svc_5_title: 'Danışmanlık & Renovasyon',
   svc_5_desc: 'Mevcut mekanınızı minimal bütçeyle maksimum etki yaratacak şekilde dönüştürüyoruz.',

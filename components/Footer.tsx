@@ -29,7 +29,7 @@ export default async function Footer() {
               <span className="footer__logo-text">ays interiors</span>
             </Link>
             <p className="footer__tagline">
-              İç mimarlık ve danışmanlık hizmetleri. Her mekân bir hikâye taşır; o hikâyeyi birlikte yazalım.
+              İç mimarlık ve danışmanlık hizmetleri. Her mekan bir hikaye taşır; o hikayeyi birlikte yazalım.
             </p>
             <div className="footer__social" aria-label="Sosyal medya">
               {profile?.instagram && (

@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   metadataBase: new URL('https://aysinteriors.com'),
   openGraph: {
     title: 'Ays Interiors — Ankara İç Mimarlık & Danışmanlık',
-    description: 'Mekânlar, Hikâye Anlatır. Ankara\'da uçtan uca iç mimari çözümler.',
+    description: 'Mekanlar, Hikaye Anlatır. Ankara\'da uçtan uca iç mimari çözümler.',
     url: 'https://aysinteriors.com',
     siteName: 'Ays Interiors',
     type: 'website',
