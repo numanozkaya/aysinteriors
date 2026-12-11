@@ -63,7 +63,7 @@ elara-studio/
 **Hero Bölümü:**
 - Tam ekran (100vh), arka plan: yüksek kaliteli bir iç mekan placeholder görsel (Unsplash URL)
 - Üstünde yarı saydam koyu overlay
-- Ortada: küçük harf italic "elara studio" + büyük Cormorant başlık "Mekânlar, Hikâye Anlatır"
+- Ortada: küçük harf italic "elara studio" + büyük Cormorant başlık "Mekanlar, Hikaye Anlatır"
 - Alt kısımda ince yatay çizgi + "Portfolyoyu Keşfet" ve "Danışmanlık Al" iki buton (ghost style)
 - Sağ alt köşede dikey yazılmış "Interior Design & Consultancy — Ankara" metni
 
