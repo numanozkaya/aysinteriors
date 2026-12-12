@@ -3,6 +3,7 @@ import Footer from '@/components/Footer'
 import Link from 'next/link'
 import { createClient } from '@/lib/supabase/server'
 import type { Metadata } from 'next'
+import { FALLBACK_PACKAGES, PACKAGE_NOTES } from '@/lib/packages'
 
 export const metadata: Metadata = {
   title: 'Danışmanlık Paketleri — Ays Interiors | İç Mimarlık Hizmetleri',
@@ -16,24 +17,6 @@ export const metadata: Metadata = {
   },
   alternates: { canonical: 'https://aysinteriors.com/danismanlik' },
 }
-
-const FALLBACK_PACKAGES = [
-  {
-    id: 'p1', title: 'Temel Danışmanlık', slogan: 'Hızlı ve etkili çözümler', price: 'Teklif Alın',
-    features: ['1 oda konsept tasarımı', '2D plan çizimi', 'Malzeme & renk önerileri', '2 revizyon hakkı', 'Online sunum'],
-    featured: false, cta_text: 'Bilgi Al',
-  },
-  {
-    id: 'p2', title: 'Profesyonel Paket', slogan: 'Eksiksiz tasarım deneyimi', price: 'Teklif Alın',
-    features: ['Tüm mekan konsept tasarımı', '2D + 3D görselleştirme', 'Mobilya & aksesuar seçimi', 'Tedarikçi önerileri', 'Sınırsız revizyon', '3 ay destek'],
-    featured: true, cta_text: 'Hemen Başla',
-  },
-  {
-    id: 'p3', title: 'Premium & Anahtar Teslim', slogan: 'Baştan sona biz halledelim', price: 'Teklif Alın',
-    features: ['Uçtan uca proje yönetimi', '3D render + sanal tur', 'Şantiye denetimi', 'Müteahhit koordinasyonu', 'Anahtar teslim teslimat', 'Garanti & sonrası destek'],
-    featured: false, cta_text: 'Teklif Al',
-  },
-]
 
 export default async function DanismanlikPage() {
   const supabase = await createClient()
@@ -79,6 +62,9 @@ export default async function DanismanlikPage() {
               </div>
             ))}
           </div>
+          <ul className="package-notes">
+            {PACKAGE_NOTES.map(n => <li key={n}>{n}</li>)}
+          </ul>
         </div>
       </section>
       <Footer />

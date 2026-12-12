@@ -8,6 +8,7 @@ import { createClient } from '@/lib/supabase/server'
 import { ArrowRight, MessageCircle, CheckCircle2, Pencil, Ruler, Box } from 'lucide-react'
 import type { Metadata } from 'next'
 import Script from 'next/script'
+import { FALLBACK_PACKAGES, PACKAGE_NOTES } from '@/lib/packages'
 
 export const metadata: Metadata = {
   title: 'Ays Interiors — İç Mimarlık & Danışmanlık',
@@ -44,24 +45,6 @@ const FALLBACK_PROJECTS = [
   { id: 'f3', title: 'Lüks Banyo Konsepti',      category: { id: '', name: 'Banyo',      slug: 'banyo'     }, location: 'Ankara', year: 2024, area_sqm: null, description: '', materials: [], featured: true, cover_image_url: null, created_at: '', images: [{ id: 'i3', project_id: 'f3', storage_path: '', url: 'https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?w=800&q=80', sort_order: 0, is_cover: true }] },
   { id: 'f4', title: 'Ofis Yenileme',            category: { id: '', name: 'Ofis',       slug: 'ofis'      }, location: 'Ankara', year: 2023, area_sqm: null, description: '', materials: [], featured: true, cover_image_url: null, created_at: '', images: [{ id: 'i4', project_id: 'f4', storage_path: '', url: 'https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&q=80', sort_order: 0, is_cover: true }] },
   { id: 'f5', title: 'Yatak Odası Konsepti',     category: { id: '', name: 'Yatak Odası', slug: 'yatak-odasi' }, location: 'Ankara', year: 2023, area_sqm: null, description: '', materials: [], featured: true, cover_image_url: null, created_at: '', images: [{ id: 'i5', project_id: 'f5', storage_path: '', url: 'https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=800&q=80', sort_order: 0, is_cover: true }] },
-]
-
-const FALLBACK_PACKAGES = [
-  {
-    id: 'p1', title: 'Temel Danışmanlık', slogan: 'Hızlı ve etkili çözümler', price: 'Teklif Alın',
-    features: ['1 oda konsept tasarımı', '2D plan çizimi', 'Malzeme & renk önerileri', '2 revizyon hakkı', 'Online sunum'],
-    featured: false, cta_text: 'Bilgi Al',
-  },
-  {
-    id: 'p2', title: 'Profesyonel Paket', slogan: 'Eksiksiz tasarım deneyimi', price: 'Teklif Alın',
-    features: ['Tüm mekan konsept tasarımı', '2D + 3D görselleştirme', 'Mobilya & aksesuar seçimi', 'Tedarikçi önerileri', 'Sınırsız revizyon', '3 ay destek'],
-    featured: true, cta_text: 'Hemen Başla',
-  },
-  {
-    id: 'p3', title: 'Premium & Anahtar Teslim', slogan: 'Baştan sona biz halledelim', price: 'Teklif Alın',
-    features: ['Uçtan uca proje yönetimi', '3D render + sanal tur', 'Şantiye denetimi', 'Müteahhit koordinasyonu', 'Anahtar teslim teslimat', 'Garanti & sonrası destek'],
-    featured: false, cta_text: 'Teklif Al',
-  },
 ]
 
 const IMG = '/images/home/'
@@ -418,6 +401,9 @@ export default async function HomePage() {
               </div>
             ))}
           </div>
+          <ul className="package-notes">
+            {PACKAGE_NOTES.slice(0, 1).map(n => <li key={n}>{n}</li>)}
+          </ul>
           <div style={{ textAlign: 'center', marginTop: '56px' }} className="reveal">
             <Link href="/danismanlik" className="btn btn-ghost">Tüm Paketleri İncele <ArrowRight size={15} /></Link>
           </div>

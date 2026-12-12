@@ -2999,3 +2999,8 @@ hr.thin-rule.left {
     width: 28px;
   }
 }
+
+/* Notes under package cards (scope, timeline, revisions) */
+.package-notes { list-style: none; padding: 28px 0 0; margin: 40px auto 0; max-width: 860px; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 12px; }
+.package-notes li { position: relative; padding-left: 18px; font-size: 0.85rem; line-height: 1.75; color: var(--taupe); }
+.package-notes li::before { content: ''; position: absolute; left: 0; top: 0.72em; width: 6px; height: 1px; background: var(--gold); }
