@@ -200,7 +200,7 @@ export default function AnaSayfaAdmin() {
   async function uploadImg(file: File, key: string) {
     const ext = file.name.split('.').pop() ?? 'jpg'
     const path = `homepage/${key}-${Date.now()}.${ext}`
-    const { error } = await supabase.storage.from('site-assets').upload(path, file, { upsert: true })
+    const { error } = await supabase.storage.from('site-assets').upload(path, file, { upsert: false })
     if (error) { console.error('upload error', error); return }
     const { data: { publicUrl } } = supabase.storage.from('site-assets').getPublicUrl(path)
     set(key, publicUrl)

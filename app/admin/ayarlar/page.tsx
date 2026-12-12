@@ -40,7 +40,7 @@ export default function AdminAyarlarPage() {
   async function uploadHero(file: File) {
     setUploading(true)
     const path = `hero-${Date.now()}.${file.name.split('.').pop()}`
-    await supabase.storage.from('site-assets').upload(path, file, { upsert: true })
+    await supabase.storage.from('site-assets').upload(path, file, { upsert: false })
     const { data: { publicUrl } } = supabase.storage.from('site-assets').getPublicUrl(path)
     setSettings(s => ({ ...s, hero_image_url: publicUrl }))
     await supabase.from('site_settings').upsert({ key: 'hero_image_url', value: publicUrl })
@@ -50,7 +50,7 @@ export default function AdminAyarlarPage() {
   async function uploadAvatar(file: File) {
     setUploading(true)
     const path = `avatar-${Date.now()}.${file.name.split('.').pop()}`
-    await supabase.storage.from('profile-images').upload(path, file, { upsert: true })
+    await supabase.storage.from('profile-images').upload(path, file, { upsert: false })
     const { data: { publicUrl } } = supabase.storage.from('profile-images').getPublicUrl(path)
     setProfile(p => p ? { ...p, avatar_url: publicUrl } : p)
     await supabase.from('profile').update({ avatar_url: publicUrl }).eq('id', 1)

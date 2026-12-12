@@ -39,7 +39,7 @@ export default function AdminInstagramPage() {
     setUploading(true)
     const ext = file.name.split('.').pop()
     const path = `${Date.now()}.${ext}`
-    const { error } = await supabase.storage.from('instagram-videos').upload(path, file, { upsert: true })
+    const { error } = await supabase.storage.from('instagram-videos').upload(path, file, { upsert: false })
     if (!error) {
       const { data: { publicUrl } } = supabase.storage.from('instagram-videos').getPublicUrl(path)
       await supabase.from('instagram_posts').insert({ url: publicUrl, sort_order: posts.length + 1 })

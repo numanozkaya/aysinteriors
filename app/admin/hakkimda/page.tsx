@@ -65,7 +65,7 @@ export default function AdminHakkimdaPage() {
   async function uploadImage(file: File, settingKey: string) {
     const ext = file.name.split('.').pop() ?? 'jpg'
     const path = `hakkimda/${settingKey}-${Date.now()}.${ext}`
-    const { error } = await supabase.storage.from('profile-images').upload(path, file, { upsert: true })
+    const { error } = await supabase.storage.from('profile-images').upload(path, file, { upsert: false })
     if (error) { console.error(error); return }
     const { data: { publicUrl } } = supabase.storage.from('profile-images').getPublicUrl(path)
     setSetting(settingKey, publicUrl)
@@ -75,7 +75,7 @@ export default function AdminHakkimdaPage() {
     const ext = file.name.split('.').pop() ?? 'jpg'
     const path = `avatar-${Date.now()}.${ext}`
     setSaving('avatar')
-    const { error } = await supabase.storage.from('profile-images').upload(path, file, { upsert: true })
+    const { error } = await supabase.storage.from('profile-images').upload(path, file, { upsert: false })
     if (error) { console.error(error); setSaving(null); return }
     const { data: { publicUrl } } = supabase.storage.from('profile-images').getPublicUrl(path)
     setProfile(p => p ? { ...p, avatar_url: publicUrl } : p)
