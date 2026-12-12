@@ -64,6 +64,26 @@ const FALLBACK_PACKAGES = [
   },
 ]
 
+const IMG = '/images/home/'
+const LOCAL_IMAGES: Record<string, string> = {
+  hero_image_url:   IMG + 'kemerli-yemek-odasi.webp',
+  about_img_main:   IMG + 'kemerli-mutfak-dikey.webp',
+  about_img_accent: IMG + 'sicak-tonlarda-yatak-odasi.webp',
+  cta_img:          IMG + 'zarif-salon.webp',
+  svc_1_img: IMG + 'oval-yemek-odasi.webp',
+  svc_2_img: IMG + 'kristal-avizeli-yatak-odasi.webp',
+  svc_3_img: IMG + 'altin-avizeli-mutfak.webp',
+  svc_4_img: IMG + 'sicak-tonlarda-yatak-odasi.webp',
+  svc_5_img: IMG + 'zarif-salon.webp',
+  svc_6_img: IMG + 'zarif-yatak-odasi-dikey.webp',
+  render_img: IMG + 'kristal-avizeli-yatak-odasi.webp',
+  gallery_1: IMG + 'kristal-avizeli-yatak-odasi.webp',
+  gallery_2: IMG + 'oval-yemek-odasi.webp',
+  gallery_3: IMG + 'zarif-yatak-odasi-dikey.webp',
+  gallery_4: IMG + 'zarif-salon.webp',
+  gallery_5: IMG + 'kemerli-yemek-odasi.webp',
+}
+
 // Default values (mirrors admin/anasayfa/page.tsx DEFAULTS)
 const D: Record<string, string> = {
   hero_eyebrow: 'ays interiors',
@@ -150,7 +170,12 @@ export default async function HomePage() {
   const s: Record<string, string> = { ...D }
   ;(settings ?? []).forEach((r: any) => { s[r.key] = r.value })
 
-  const v = (key: string) => s[key] ?? D[key] ?? ''
+  // Studio's own renders replace leftover Unsplash placeholders; images uploaded in the admin panel still win.
+  const v = (key: string) => {
+    const val = s[key] ?? D[key] ?? ''
+    const local = LOCAL_IMAGES[key]
+    return local && (!val || val.includes('images.unsplash.com')) ? local : val
+  }
 
   const services = [1,2,3,4,5,6].map(i => ({
     title: v(`svc_${i}_title`),
