@@ -294,10 +294,9 @@ export default async function HomePage() {
             src={v('render_img')}
             alt="3D render iç mimarlık görselleştirme"
             fill
-            sizes="60vw"
-            style={{ objectFit: 'cover' }}
+            sizes="(max-width:900px) 100vw, 60vw"
+            style={{ objectFit: 'contain' }}
           />
-          <div className="hp-render-section__overlay" />
         </div>
         <div className="hp-render-section__content reveal reveal--right">
           <span className="section-header__eyebrow">3D Modelleme & Görselleştirme</span>

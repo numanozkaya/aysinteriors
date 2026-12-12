@@ -2459,9 +2459,10 @@ hr.thin-rule.left {
 .hp-service-card:hover .hp-service-card__link { opacity: 1; }
 
 /* ── Homepage: 3D Render split ── */
-.hp-render-section { display: grid; grid-template-columns: 1fr 1fr; min-height: 600px; }
-@media (max-width: 900px) { .hp-render-section { grid-template-columns: 1fr; } .hp-render-section__img { aspect-ratio: 16/9; } }
-.hp-render-section__img { position: relative; overflow: hidden; }
+.hp-render-section { display: grid; grid-template-columns: 3fr 2fr; min-height: 600px; }
+@media (max-width: 900px) { .hp-render-section { grid-template-columns: 1fr; } .hp-render-section__img { aspect-ratio: 3/2; } }
+.hp-render-section__img { position: relative; overflow: hidden; background: #fff; margin: 24px 0 24px 24px; }
+@media (max-width: 900px) { .hp-render-section__img { margin: 16px; } }
 .hp-render-section__overlay { position: absolute; inset: 0; background: rgba(28,26,24,0.25); }
 .hp-render-section__content { background: var(--bg); padding: 80px 64px; display: flex; flex-direction: column; justify-content: center; }
 @media (max-width: 1024px) { .hp-render-section__content { padding: 56px 40px; } }
