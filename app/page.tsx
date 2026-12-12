@@ -70,12 +70,6 @@ const LOCAL_IMAGES: Record<string, string> = {
   about_img_main:   IMG + 'ceviz-parke-mutfak-dikey.webp',
   about_img_accent: IMG + 'aynali-yemek-odasi.webp',
   cta_img:          IMG + 'kemerli-yemek-odasi.webp',
-  svc_1_img: IMG + 'hizmet-konsept.webp',
-  svc_2_img: IMG + 'hizmet-3d.webp',
-  svc_3_img: IMG + 'hizmet-proje.webp',
-  svc_4_img: IMG + 'hizmet-mobilya.webp',
-  svc_5_img: IMG + 'hizmet-renovasyon.webp',
-  svc_6_img: IMG + 'hizmet-online.webp',
   render_img: IMG + 'kristal-avizeli-yatak-odasi.webp',
   gallery_1: IMG + 'kristal-avizeli-yatak-odasi.webp',
   gallery_2: IMG + 'oval-yemek-odasi.webp',
@@ -83,6 +77,22 @@ const LOCAL_IMAGES: Record<string, string> = {
   gallery_4: IMG + 'zarif-salon.webp',
   gallery_5: IMG + 'kemerli-yemek-odasi.webp',
 }
+
+// Service cards are fixed in code (titles, texts and the studio's line illustrations).
+const SERVICES = [
+  { title: 'Konsept Geliştirme & İç Mekan Tasarımı', img: IMG + 'hizmet-konsept.webp',
+    desc: 'Konut, ofis ve ticari alanlar için yaşam tarzınıza özel, özgün iç tasarım çözümleri.' },
+  { title: '3D Modelleme & Görselleştirme', img: IMG + 'hizmet-3d.webp',
+    desc: 'Projeyi hayata geçirmeden önce gerçekçi 3D render ve sanal tur ile tam olarak görün.' },
+  { title: '2D Plan & Teknik Çizim', img: IMG + 'hizmet-2d-plan.webp',
+    desc: 'Ölçülü vaziyet ve kat planları, mobilya yerleşimi, kesit ve görünüşler; uygulamaya hazır teknik çizimler.' },
+  { title: 'Proje Yönetimi & Uygulama', img: IMG + 'hizmet-proje.webp',
+    desc: 'Müteahhit ve tedarikçi koordinasyonu, şantiye denetimi — anahtar teslim çözümler.' },
+  { title: 'Mobilya & Aksesuar Seçimi', img: IMG + 'hizmet-mobilya.webp',
+    desc: 'Mekanınıza özel mobilya, kumaş, aydınlatma ve aksesuar seçimi ile stili tamamlıyoruz.' },
+  { title: 'Online Tasarım & Danışmanlık', img: IMG + 'hizmet-online.webp',
+    desc: 'Türkiye ve yurt dışından video görüşmeyle uzaktan tasarım; mevcut mekanınızı minimal bütçeyle dönüştüren danışmanlık ve renovasyon önerileri.' },
+]
 
 // Default values (mirrors admin/anasayfa/page.tsx DEFAULTS)
 const D: Record<string, string> = {
@@ -174,16 +184,10 @@ export default async function HomePage() {
   const v = (key: string) => {
     const val = s[key] ?? D[key] ?? ''
     const local = LOCAL_IMAGES[key]
-    // Service cards always use the studio's own line illustrations.
-    const forced = /^svc_\d_img$/.test(key)
-    return local && (forced || !val || val.includes('images.unsplash.com')) ? local : val
+    return local && (!val || val.includes('images.unsplash.com')) ? local : val
   }
 
-  const services = [1,2,3,4,5,6].map(i => ({
-    title: v(`svc_${i}_title`),
-    desc:  v(`svc_${i}_desc`),
-    img:   v(`svc_${i}_img`),
-  }))
+  const services = SERVICES
 
   const gallery = [1,2,3,4,5].map(i => v(`gallery_${i}`)).filter(Boolean)
 
