@@ -40,6 +40,7 @@ export type Package = {
   cta_text: string
   theme: string
   sort_order: number
+  note?: string | null
 }
 
 export type Message = {

@@ -2,6 +2,9 @@
 -- Supabase Dashboard → SQL Editor'de bir kez çalıştırın. Tablodaki mevcut paketleri silip bu üçünü ekler.
 -- İçerik lib/packages.ts ile aynıdır.
 
+-- Paket kartında maddelerin altında gösterilen opsiyonel not alanı
+alter table packages add column if not exists note text;
+
 delete from packages;
 
 insert into packages (title, slogan, price, features, featured, cta_text, theme, sort_order) values
@@ -47,3 +50,6 @@ insert into packages (title, slogan, price, features, featured, cta_text, theme,
   ],
   false, 'Keşif ve Teklif Talep Et', 'standard', 3
 );
+
+update packages set note = 'Bu pakete uygulama çizimleri dahil değildir. Ustanızın veya ekibinizin kullanacağı teknik uygulama ve imalat çizimleri proje kapsamına göre ayrıca tekliflendirilir.'
+where title = 'Profesyonel Tasarım';

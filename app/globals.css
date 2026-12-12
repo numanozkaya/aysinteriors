@@ -3004,3 +3004,4 @@ hr.thin-rule.left {
 .package-notes { list-style: none; padding: 28px 0 0; margin: 40px auto 0; max-width: 860px; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 12px; }
 .package-notes li { position: relative; padding-left: 18px; font-size: 0.85rem; line-height: 1.75; color: var(--taupe); }
 .package-notes li::before { content: ''; position: absolute; left: 0; top: 0.72em; width: 6px; height: 1px; background: var(--gold); }
+.package-card__note { font-size: 0.78rem; line-height: 1.65; color: var(--taupe); font-style: italic; margin: -8px 0 24px; padding-left: 12px; border-left: 1px solid var(--gold); }

@@ -27,6 +27,7 @@ export const FALLBACK_PACKAGES = [
       '2 revizyon turu ve 1 online teslim görüşmesi',
     ],
     featured: true, cta_text: 'Tasarım Teklifi Al',
+    note: 'Bu pakete uygulama çizimleri dahil değildir. Ustanızın veya ekibinizin kullanacağı teknik uygulama ve imalat çizimleri proje kapsamına göre ayrıca tekliflendirilir.',
   },
   {
     id: 'p3', title: 'Premium Anahtar Teslim', price: 'Projeye özel teklif',

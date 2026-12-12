@@ -8,7 +8,7 @@ export default function AdminPaketlerPage() {
   const supabase = createClient()
   const [packages, setPackages] = useState<Package[]>([])
   const [editing, setEditing] = useState<Package | null | undefined>(undefined)
-  const [form, setForm] = useState({ title: '', slogan: '', price: '', features: '', featured: false, cta_text: 'Bilgi Al', theme: 'standard' })
+  const [form, setForm] = useState({ title: '', slogan: '', price: '', features: '', featured: false, cta_text: 'Bilgi Al', theme: 'standard', note: '' })
 
   const load = useCallback(async () => {
     const { data } = await supabase.from('packages').select('*').order('sort_order')
@@ -19,18 +19,19 @@ export default function AdminPaketlerPage() {
 
   function openNew() {
     setEditing(null)
-    setForm({ title: '', slogan: '', price: '', features: '', featured: false, cta_text: 'Bilgi Al', theme: 'standard' })
+    setForm({ title: '', slogan: '', price: '', features: '', featured: false, cta_text: 'Bilgi Al', theme: 'standard', note: '' })
   }
 
   function openEdit(pkg: Package) {
     setEditing(pkg)
-    setForm({ title: pkg.title, slogan: pkg.slogan, price: pkg.price ?? '', features: pkg.features.join('\n'), featured: pkg.featured, cta_text: pkg.cta_text, theme: pkg.theme })
+    setForm({ title: pkg.title, slogan: pkg.slogan, price: pkg.price ?? '', features: pkg.features.join('\n'), featured: pkg.featured, cta_text: pkg.cta_text, theme: pkg.theme, note: pkg.note ?? '' })
   }
 
   async function save() {
     const payload = {
       ...form,
       price: form.price || null,
+      note: form.note.trim() || null,
       features: form.features.split('\n').map(s => s.trim()).filter(Boolean),
       sort_order: editing?.sort_order ?? packages.length,
     }
@@ -95,6 +96,10 @@ export default function AdminPaketlerPage() {
               <div className="form-group">
                 <label className="form-label">Özellikler (her satır bir özellik)</label>
                 <textarea className="form-textarea" rows={5} value={form.features} onChange={e => setForm(f => ({ ...f, features: e.target.value }))} />
+              </div>
+              <div className="form-group">
+                <label className="form-label">Not (maddelerin altında küçük yazı, opsiyonel)</label>
+                <textarea className="form-textarea" rows={2} value={form.note} onChange={e => setForm(f => ({ ...f, note: e.target.value }))} />
               </div>
               <div className="check-row">
                 <input type="checkbox" id="pkg-featured" checked={form.featured} onChange={e => setForm(f => ({ ...f, featured: e.target.checked }))} />

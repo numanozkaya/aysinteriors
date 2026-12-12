@@ -53,6 +53,7 @@ export default async function DanismanlikPage() {
                 <ul className="package-card__features">
                   {pkg.features.map((f: string) => <li key={f}>{f}</li>)}
                 </ul>
+                {pkg.note && <p className="package-card__note">{pkg.note}</p>}
                 <Link
                   href={`/iletisim?paket=${encodeURIComponent(pkg.title)}`}
                   className={`btn package-card__cta${pkg.featured ? ' btn-ghost' : ' btn-ghost--dark'}`}

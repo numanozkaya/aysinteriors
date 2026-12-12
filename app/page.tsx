@@ -397,6 +397,7 @@ export default async function HomePage() {
                 <ul className="package-card__features">
                   {pkg.features.map((f: string) => <li key={f}>{f}</li>)}
                 </ul>
+                {pkg.note && <p className="package-card__note">{pkg.note}</p>}
                 <Link href="/iletisim" className={`btn package-card__cta${pkg.featured ? ' btn-ghost' : ' btn-ghost--dark'}`}>{pkg.cta_text}</Link>
               </div>
             ))}
