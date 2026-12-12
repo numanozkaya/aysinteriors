@@ -191,8 +191,13 @@ export default function AnaSayfaAdmin() {
   async function saveSection(sectionId: string, keys: string[]) {
     setSaving(sectionId)
     const rows = keys.map(key => ({ key, value: s[key] ?? '' }))
-    await supabase.from('site_settings').upsert(rows, { onConflict: 'key' })
+    const { data, error } = await supabase.from('site_settings').upsert(rows, { onConflict: 'key' }).select('key')
     setSaving(null)
+    // Without admin rights (admins table) RLS rejects or silently skips the write.
+    if (error || (data?.length ?? 0) < rows.length) {
+      alert('Kaydedilemedi. Bu hesabın admin yetkisi olmayabilir (admins tablosu).' + (error ? `\n\nHata: ${error.message}` : ''))
+      return
+    }
     setSaved(sectionId)
     setTimeout(() => setSaved(null), 2500)
   }
@@ -201,7 +206,7 @@ export default function AnaSayfaAdmin() {
     const ext = file.name.split('.').pop() ?? 'jpg'
     const path = `homepage/${key}-${Date.now()}.${ext}`
     const { error } = await supabase.storage.from('site-assets').upload(path, file, { upsert: false })
-    if (error) { console.error('upload error', error); return }
+    if (error) { alert(`Görsel yüklenemedi.\n\nHata: ${error.message}`); return }
     const { data: { publicUrl } } = supabase.storage.from('site-assets').getPublicUrl(path)
     set(key, publicUrl)
   }

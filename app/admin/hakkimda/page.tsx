@@ -43,13 +43,15 @@ export default function AdminHakkimdaPage() {
   async function saveProfile() {
     if (!profile) return
     setSaving('profile')
-    await supabase.from('profile').update({
+    const { data, error } = await supabase.from('profile').update({
       full_name: profile.full_name,
       title: profile.title,
       short_bio: profile.short_bio,
       long_bio: profile.long_bio,
-    }).eq('id', 1)
+    }).eq('id', 1).select('id')
     setSaving(null)
+    // RLS blocks updates silently (no error, zero rows) when the user is not in `admins`.
+    if (error || !data?.length) return reportSaveError(error?.message)
     flash('profile')
   }
 
@@ -57,16 +59,21 @@ export default function AdminHakkimdaPage() {
     setSaving('page')
     const keys = ['hakkimda_eyebrow', 'hakkimda_hero_sub', 'hakkimda_img2', 'hakkimda_img3']
     const rows = keys.map(key => ({ key, value: settings[key] ?? '' }))
-    await supabase.from('site_settings').upsert(rows, { onConflict: 'key' })
+    const { error } = await supabase.from('site_settings').upsert(rows, { onConflict: 'key' })
     setSaving(null)
+    if (error) return reportSaveError(error.message)
     flash('page')
+  }
+
+  function reportSaveError(detail?: string) {
+    alert('Kaydedilemedi. Bu hesabın admin yetkisi olmayabilir (admins tablosu).' + (detail ? `\n\nHata: ${detail}` : ''))
   }
 
   async function uploadImage(file: File, settingKey: string) {
     const ext = file.name.split('.').pop() ?? 'jpg'
     const path = `hakkimda/${settingKey}-${Date.now()}.${ext}`
     const { error } = await supabase.storage.from('profile-images').upload(path, file, { upsert: false })
-    if (error) { console.error(error); return }
+    if (error) return reportSaveError(error.message)
     const { data: { publicUrl } } = supabase.storage.from('profile-images').getPublicUrl(path)
     setSetting(settingKey, publicUrl)
   }
@@ -76,11 +83,12 @@ export default function AdminHakkimdaPage() {
     const path = `avatar-${Date.now()}.${ext}`
     setSaving('avatar')
     const { error } = await supabase.storage.from('profile-images').upload(path, file, { upsert: false })
-    if (error) { console.error(error); setSaving(null); return }
+    if (error) { setSaving(null); return reportSaveError(error.message) }
     const { data: { publicUrl } } = supabase.storage.from('profile-images').getPublicUrl(path)
     setProfile(p => p ? { ...p, avatar_url: publicUrl } : p)
-    await supabase.from('profile').update({ avatar_url: publicUrl }).eq('id', 1)
+    const { data, error: dbError } = await supabase.from('profile').update({ avatar_url: publicUrl }).eq('id', 1).select('id')
     setSaving(null)
+    if (dbError || !data?.length) return reportSaveError(dbError?.message)
     flash('avatar')
   }
 
