@@ -70,12 +70,12 @@ const LOCAL_IMAGES: Record<string, string> = {
   about_img_main:   IMG + 'ceviz-parke-mutfak-dikey.webp',
   about_img_accent: IMG + 'aynali-yemek-odasi.webp',
   cta_img:          IMG + 'kemerli-yemek-odasi.webp',
-  svc_1_img: IMG + 'oval-yemek-odasi.webp',
-  svc_2_img: IMG + 'kristal-avizeli-yatak-odasi.webp',
-  svc_3_img: IMG + 'altin-avizeli-mutfak.webp',
-  svc_4_img: IMG + 'sicak-tonlarda-yatak-odasi.webp',
-  svc_5_img: IMG + 'zarif-salon.webp',
-  svc_6_img: IMG + 'zarif-yatak-odasi-dikey.webp',
+  svc_1_img: IMG + 'hizmet-konsept.webp',
+  svc_2_img: IMG + 'hizmet-3d.webp',
+  svc_3_img: IMG + 'hizmet-proje.webp',
+  svc_4_img: IMG + 'hizmet-mobilya.webp',
+  svc_5_img: IMG + 'hizmet-renovasyon.webp',
+  svc_6_img: IMG + 'hizmet-online.webp',
   render_img: IMG + 'kristal-avizeli-yatak-odasi.webp',
   gallery_1: IMG + 'kristal-avizeli-yatak-odasi.webp',
   gallery_2: IMG + 'oval-yemek-odasi.webp',
@@ -174,7 +174,9 @@ export default async function HomePage() {
   const v = (key: string) => {
     const val = s[key] ?? D[key] ?? ''
     const local = LOCAL_IMAGES[key]
-    return local && (!val || val.includes('images.unsplash.com')) ? local : val
+    // Service cards always use the studio's own line illustrations.
+    const forced = /^svc_\d_img$/.test(key)
+    return local && (forced || !val || val.includes('images.unsplash.com')) ? local : val
   }
 
   const services = [1,2,3,4,5,6].map(i => ({
