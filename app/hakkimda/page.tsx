@@ -35,8 +35,12 @@ export default async function HakkimdaPage() {
   const img2 = s.hakkimda_img2 || null
   const img3 = s.hakkimda_img3 || null
 
-  const bio = profile?.long_bio || profile?.short_bio || ''
-  const bioParagraphs = bio.split(/\n\n+/).filter(Boolean)
+  // The name is already shown as the heading: drop it if the bio repeats it on its first line.
+  const norm = (x: string) => x.toLocaleLowerCase('tr').replace(/\s+/g, ' ').trim()
+  let bio: string = (profile?.long_bio || profile?.short_bio || '').trim()
+  const [firstLine, ...restLines] = bio.split('\n')
+  if (profile?.full_name && norm(firstLine) === norm(profile.full_name)) bio = restLines.join('\n').trim()
+  const bioParagraphs = bio.split(/\n\s*\n+/).map(p => p.trim()).filter(Boolean)
 
   return (
     <>
