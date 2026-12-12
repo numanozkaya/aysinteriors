@@ -2295,7 +2295,7 @@ hr.thin-rule.left {
 .navbar__logo-text {
   font-family: var(--font-heading);
   font-style: italic;
-  font-size: 1.35rem;
+  font-size: 1.6rem;
   letter-spacing: 0.12em;
   color: var(--white);
   transition: color var(--transition);

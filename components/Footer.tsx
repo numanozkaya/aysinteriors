@@ -1,5 +1,4 @@
 import Link from 'next/link'
-import Image from 'next/image'
 import { MapPin, Mail, Phone, Camera, LayoutGrid } from 'lucide-react'
 import { createClient } from '@/lib/supabase/server'
 
@@ -25,7 +24,6 @@ export default async function Footer() {
         <div className="footer__grid">
           <div>
             <Link href="/" className="footer__logo" aria-label="Ays Interiors Ana Sayfa">
-              <Image src="/ays-logo.png" alt="Ays Interiors" width={220} height={88} className="footer__logo-img" />
               <span className="footer__logo-text">ays interiors</span>
             </Link>
             <p className="footer__tagline">

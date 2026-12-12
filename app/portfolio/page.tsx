@@ -28,6 +28,21 @@ export default async function PortfolioPage() {
     supabase.from('categories').select('*').order('sort_order'),
   ])
 
+  // Display order: these rooms first, doors and lighting last, everything else keeps its admin sort_order.
+  const FIRST = ['banyo', 'mutfak', 'yatak-odasi', 'salon']
+  const LAST = ['kapi-tasarimi', 'aydinlatma']
+  const rank = (slug?: string | null) => {
+    if (!slug) return 500
+    if (FIRST.includes(slug)) return FIRST.indexOf(slug)
+    if (LAST.includes(slug)) return 1000 + LAST.indexOf(slug)
+    return 100
+  }
+  const orderedCategories = [...(categories ?? [])].sort((a, b) => rank(a.slug) - rank(b.slug))
+  const categoryPos = new Map(orderedCategories.map((c, i) => [c.slug, i]))
+  const orderedProjects = [...(projects ?? [])].sort(
+    (a, b) => (categoryPos.get(a.category?.slug) ?? 999) - (categoryPos.get(b.category?.slug) ?? 999),
+  )
+
   return (
     <>
       <Navbar />
@@ -40,8 +55,8 @@ export default async function PortfolioPage() {
       <section className="section">
         <div className="container">
           <PortfolioGrid
-            projects={(projects ?? []) as any}
-            categories={categories ?? []}
+            projects={orderedProjects as any}
+            categories={orderedCategories}
           />
         </div>
       </section>
