@@ -66,7 +66,7 @@ const FALLBACK_PACKAGES = [
 
 const IMG = '/images/home/'
 const LOCAL_IMAGES: Record<string, string> = {
-  hero_image_url:   IMG + 'zarif-salon.webp',
+  hero_image_url:   IMG + 'kristal-avizeli-yatak-odasi.webp',
   about_img_main:   IMG + 'ceviz-parke-mutfak-dikey.webp',
   about_img_accent: IMG + 'aynali-yemek-odasi.webp',
   cta_img:          IMG + 'kemerli-yemek-odasi.webp',
