@@ -66,10 +66,10 @@ const FALLBACK_PACKAGES = [
 
 const IMG = '/images/home/'
 const LOCAL_IMAGES: Record<string, string> = {
-  hero_image_url:   IMG + 'kemerli-yemek-odasi.webp',
-  about_img_main:   IMG + 'kemerli-mutfak-dikey.webp',
-  about_img_accent: IMG + 'sicak-tonlarda-yatak-odasi.webp',
-  cta_img:          IMG + 'zarif-salon.webp',
+  hero_image_url:   IMG + 'zarif-salon.webp',
+  about_img_main:   IMG + 'ceviz-parke-mutfak-dikey.webp',
+  about_img_accent: IMG + 'aynali-yemek-odasi.webp',
+  cta_img:          IMG + 'kemerli-yemek-odasi.webp',
   svc_1_img: IMG + 'oval-yemek-odasi.webp',
   svc_2_img: IMG + 'kristal-avizeli-yatak-odasi.webp',
   svc_3_img: IMG + 'altin-avizeli-mutfak.webp',
