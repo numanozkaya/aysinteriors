@@ -2468,6 +2468,7 @@ hr.thin-rule.left {
 @media (max-width: 1024px) { .hp-render-section__content { padding: 56px 40px; } }
 @media (max-width: 768px) { .hp-render-section__content { padding: 48px 24px; } }
 .hp-render-section__content h2 { font-size: clamp(1.8rem, 3vw, 2.8rem); margin: 1rem 0 1.5rem; }
+.hp-render-section__desc { color: var(--taupe); line-height: 1.8; margin: -0.5rem 0 1.75rem; max-width: 46ch; }
 .hp-render-list { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 12px; }
 .hp-render-list li { display: flex; align-items: center; gap: 10px; font-size: 0.92rem; color: var(--taupe); }
 .hp-render-list li svg { color: var(--gold); flex-shrink: 0; }

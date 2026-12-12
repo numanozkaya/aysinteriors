@@ -78,6 +78,13 @@ const LOCAL_IMAGES: Record<string, string> = {
   gallery_5: IMG + 'kemerli-yemek-odasi.webp',
 }
 
+const RENDER_BULLETS = [
+  'Fotoğraf gerçekliğinde 3D görseller',
+  'Mekanınıza uygun mobilya yerleşimi',
+  'Renk ve malzeme seçimlerinin 3D görsellerde sunumu',
+  'Pakete göre konsept alternatifleri, revizyon ve yerleşim planı',
+]
+
 // Service cards are fixed in code (titles, texts and the studio's line illustrations).
 const SERVICES = [
   { title: 'Konsept Geliştirme & İç Mekan Tasarımı', img: IMG + 'hizmet-konsept.webp',
@@ -204,7 +211,6 @@ export default async function HomePage() {
     { n: '04', icon: <Ruler size={20} />,         title: v('process_4_title'), desc: v('process_4_desc') },
   ]
 
-  const renderBullets = [1,2,3,4,5].map(i => v(`render_bullet${i}`)).filter(Boolean)
 
   const displayProjects = (featuredProjects && featuredProjects.length > 0)
     ? (featuredProjects as any[])
@@ -299,15 +305,18 @@ export default async function HomePage() {
           />
         </div>
         <div className="hp-render-section__content reveal reveal--right">
-          <span className="section-header__eyebrow">3D Modelleme & Görselleştirme</span>
-          <h2>{renderLines(v('render_title'))}</h2>
+          <span className="section-header__eyebrow">3D Modelleme ve Görselleştirme</span>
+          <h2>Mekanınızın yeni halini önceden görün</h2>
+          <p className="hp-render-section__desc">
+            Mobilyaların yerleşimini, renklerin ve malzemelerin bir arada nasıl görüneceğini uygulamaya geçmeden önce keşfedin.
+          </p>
           <ul className="hp-render-list">
-            {renderBullets.map(item => (
+            {RENDER_BULLETS.map(item => (
               <li key={item}><CheckCircle2 size={15} />{item}</li>
             ))}
           </ul>
-          <Link href="/iletisim" className="btn btn-solid" style={{ marginTop: '2rem' }}>
-            3D Teklif Al <ArrowRight size={14} />
+          <Link href="/danismanlik" className="btn btn-solid" style={{ marginTop: '2rem' }}>
+            3D Paketlerini İncele <ArrowRight size={14} />
           </Link>
         </div>
       </section>
