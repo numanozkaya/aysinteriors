@@ -30,9 +30,29 @@ export default async function PortfolioPage() {
 
   // Same sequence as the magazine view: grouped by the admin category order (newest first inside
   // each category, stable sort keeps the created_at order), uncategorised projects last.
-  const orderedCategories = categories ?? []
+  // All-caps names ("YAŞAM ALANI TASARIMLARI") are shown in title case like the other categories.
+  const titleCase = (s: string) =>
+    s === s.toLocaleUpperCase('tr')
+      ? s.toLocaleLowerCase('tr').replace(/(^|[\s-])(\S)/g, (_m, a: string, b: string) => a + b.toLocaleUpperCase('tr'))
+      : s
+  const orderedCategories = (categories ?? []).map(c => ({ ...c, name: titleCase(c.name) }))
   const categoryPos = new Map(orderedCategories.map((c, i) => [c.slug, i]))
-  const orderedProjects = [...(projects ?? [])].sort(
+
+  // Projects saved without a category ("KAPI TASARIMLARI", "AYDINLATMA"…) are matched to one by the
+  // first word of the category slug, so they land in the right group instead of a trailing "Diğer".
+  const plain = (s: string) =>
+    s.toLocaleLowerCase('tr').replace(/ı/g, 'i').normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+      .replace(/[^a-z0-9]+/g, ' ').trim()
+  const guessCategory = (title: string) => {
+    const t = plain(title)
+    return orderedCategories.find(c => t.startsWith(plain(c.slug.split('-')[0]))) ?? null
+  }
+  const withCategory = (projects ?? []).map(p => ({
+    ...p,
+    category: orderedCategories.find(c => c.slug === p.category?.slug) ?? guessCategory(p.title ?? ''),
+  }))
+
+  const orderedProjects = [...withCategory].sort(
     (a, b) => (categoryPos.get(a.category?.slug) ?? 999) - (categoryPos.get(b.category?.slug) ?? 999),
   )
 
